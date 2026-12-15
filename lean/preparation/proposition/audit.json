@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "一个平面内的四点仍属该空间，但不符合满维输入。",
+      "clause": "space",
+      "conclusion": "划分和对偶路径都在这个固定空间的点集上构造。",
+      "definitions": "三元实坐标函数通过逐点向量运算刻画实仿射空间。",
+      "dependencies": "实数上的函数向量空间足以定义凸包和仿射无关性。",
+      "hypotheses": "题面空间维数固定，未附加坐标有理或整点条件。",
+      "nonvacuity": "原点及三个标准单位向量都属于这个坐标空间。",
+      "quantifiers": "任意有限顶点集均取自同一个三维实向量空间。",
+      "scope_and_credit": "三维来自存档主句中的空间说明，未推广到其他维数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "立方体有共面四点，同时含独立四点，仍在范围内。",
+      "clause": "polytope",
+      "conclusion": "这些条件使有限凸包满维且极点恰是输入点。",
+      "definitions": "从其余点的凸包排除自身等价于有限凸包的顶点条件。",
+      "dependencies": "删点后取凸包检查极点，仿射无关性判定是否满维。",
+      "hypotheses": "必须存在仿射无关的四个点，无须任选四点都无关。",
+      "nonvacuity": "标准三维单形的四个顶点各自不在其他三点张成的面内。",
+      "quantifiers": "对每个有限顶点集均检验其中每个点的极点条件。",
+      "scope_and_credit": "主问题量化任意凸多面体，后文的一般位置限制没有移入。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正方形有四点但仿射相关，因此不能作为四面体。",
+      "clause": "tetrahedra",
+      "conclusion": "单元顶点集的基数固定且各单元均有三维内部。",
+      "definitions": "四个仿射无关点的凸包就是一个非退化四面体。",
+      "dependencies": "有限输入的子集有限，因而集合基数可准确计数。",
+      "hypotheses": "子集条件禁止把额外点或边上的新顶点用作剖分顶点。",
+      "nonvacuity": "标准四面体本身给出了合格的单元顶点集。",
+      "quantifiers": "每个候选单元都必须由给定顶点中的四点组成。",
+      "scope_and_credit": "按照题目的四面体剖分惯例，仅把原有顶点作为候选。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无共同顶点时交集为空，同一单元与自身相交时等式成立。",
+      "clause": "partition",
+      "conclusion": "覆盖和交面条件强制无缝铺满，内部不存在重复覆盖。",
+      "definitions": "交集恰等于共有顶点的凸包，编码面面相接的几何剖分。",
+      "dependencies": "单形的任意顶点子集均张成它的一个面，故交面条件适用。",
+      "hypotheses": "每个四面体使用原顶点，所以由凸包单调性不会越出多面体。",
+      "nonvacuity": "沿一个三角面拼成的凸双锥允许两单元的剖分。",
+      "quantifiers": "对每个原顶点、每个凸包内的点和每对单元分别检查。",
+      "scope_and_credit": "原文的划分按标准四面体剖分解释，没有指定逐点拉锥构造。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "仅共享一条棱时只有两个顶点，不满足步进要求。",
+      "clause": "dual",
+      "conclusion": "每一步都经过对偶图的一条边，允许出现不使用的其他边。",
+      "definitions": "三点共享加上交面等式等价于共享整个三角面。",
+      "dependencies": "同一单元的任意三个顶点仿射无关，公共面不会退化。",
+      "hypotheses": "各单元独立且序列不重复，排除了重合的四面体。",
+      "nonvacuity": "双锥的上下两个四面体以公共底面提供一条邻接边。",
+      "quantifiers": "仅在相邻的两个有效序号之间要求共享顶点数为三。",
+      "scope_and_credit": "后续允许添加顶点的论文摘要也以共享面定义对偶图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只有一个四面体时取长度一，相邻性和互异条件真空成立。",
+      "clause": "hamiltonian",
+      "conclusion": "有效函数值形成覆盖全部对偶顶点的简单路径。",
+      "definitions": "元素属于单元集当且仅当在有效区间出现，另以不等式排除重复。",
+      "dependencies": "自然数的有界顺序给出有限遍历，区间外函数值不起作用。",
+      "hypotheses": "相邻序号要求共享三顶点，末项无须与首项共享面。",
+      "nonvacuity": "沿公共底面访问两个四面体构成两项的合法枚举。",
+      "quantifiers": "存在正长度索引区间和枚举函数，对区间内所有有序对查重。",
+      "scope_and_credit": "原文问路径，允许首尾不相邻，未要求存在哈密顿圈。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "某个顶点拉锥失败仍可能存在其他构造，不能直接否证主句。",
+      "clause": "existence",
+      "conclusion": "存在一种可遍历的划分即足够，不要求每种划分均可遍历。",
+      "definitions": "剖分谓词与路径谓词共享同一个单元集合见证。",
+      "dependencies": "从有效枚举可恢复对偶路径，反向按路径依次列出各单元即可。",
+      "hypotheses": "已知带额外点的方法和小规模结果都没有作为前提加入。",
+      "nonvacuity": "单个三维单形及其单元枚举展示了输入和结论均非空。",
+      "quantifiers": "先固定任意合格顶点集，再允许针对该集选择剖分和枚举。",
+      "scope_and_credit": "存档把问题列作开放问题，后续论文只处理附加限制或额外点。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2cadb8f83332c01fce3f592ed3493dd15e7db8ce1f19465bfacaf5a36a4e60ad",
+  "repository": "lean4human/L4H-20261215-144710-BFED-HamiltonianTetrahedralizationsOfConvexPolyhedra",
+  "reviewer_operation": "site-review-cc0RkffSKRxDPtSX0aYR5Qi7TY23DHToVTGnehBpH8g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "存档的主问题中，任取一个三维凸多面体，要求存在一个剖分及一条经过每个单元恰好一次的对偶路径。输入以全体极点表示，四点仿射无关保证满维。覆盖、交面、顶点集和无重复遍历在同一见证内同时成立。原文在剖分语境下使用原有顶点，允许额外点的后续工作仅作比较。",
+  "source_digest": "30c66ad4939b2ec1108df4b4ec1c749fdba8f7a233e70ae962218b798fc4547f",
+  "target_id": "proposition"
+}

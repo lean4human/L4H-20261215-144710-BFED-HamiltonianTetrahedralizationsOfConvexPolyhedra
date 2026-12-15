@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$\\mathbb{R}^3$",
+      "id": "space",
+      "lean_fragment": "abbrev ToppVertex := Fin 3 → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every convex polytope",
+      "id": "polytope",
+      "lean_fragment": "def toppPolytopeVertices (V : Set ToppVertex) : Prop :=\n  V.Finite ∧ (∀ p ∈ V, p ∉ convexHull ℝ (V \\ {p})) ∧\n    ∃ S, toppTet V S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tetrahedra",
+      "id": "tetrahedra",
+      "lean_fragment": "def toppTet (V S : Set ToppVertex) : Prop :=\n  S ⊆ V ∧ S.ncard = 4 ∧ AffineIndependent ℝ (fun p : S => (p : ToppVertex))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be partitioned into tetrahedra",
+      "id": "partition",
+      "lean_fragment": "def toppPartition (V : Set ToppVertex) (T : Set (Set ToppVertex)) : Prop :=\n  (∀ S ∈ T, toppTet V S) ∧\n  (∀ p ∈ V, ∃ S ∈ T, p ∈ S) ∧\n  (∀ p ∈ convexHull ℝ V, ∃ S ∈ T, p ∈ convexHull ℝ S) ∧\n  (∀ S ∈ T, ∀ U ∈ T, convexHull ℝ S ∩ convexHull ℝ U = convexHull ℝ (S ∩ U))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the dual graph",
+      "id": "dual",
+      "lean_fragment": "(∀ i : ℕ, i + 1 < m → (f i ∩ f (i + 1)).ncard = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a Hamiltonian path",
+      "id": "hamiltonian",
+      "lean_fragment": "def toppDualPath (T : Set (Set ToppVertex)) : Prop :=\n  ∃ (m : ℕ) (f : ℕ → Set ToppVertex),\n    0 < m ∧ (∀ S, S ∈ T ↔ ∃ i < m, f i = S) ∧\n    (∀ i j : ℕ, i < j → j < m → f i ≠ f j) ∧\n    (∀ i : ℕ, i + 1 < m → (f i ∩ f (i + 1)).ncard = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can every convex polytope",
+      "id": "existence",
+      "lean_fragment": "∀ V : Set ToppVertex, toppPolytopeVertices V →\n    ∃ T, toppPartition V T ∧ toppDualPath T",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78c915aee29eaad6a3e40e7bd09c593ece4dc0d7",
+  "reading": {
+    "en": {
+      "contribution": "The formulation couples a face-to-face partition using only the original vertices with an ordering of all its cells. It tests the existence of a suitable partition without prescribing how to build it.",
+      "credit": "The Open Problems Project credits Esther M. Arkin, Martin Held, Joseph S. B. Mitchell and Steven S. Skiena. Joseph O’Rourke recorded the question in 2001.",
+      "motivation": "Visiting neighboring tetrahedra in a single pass allows a renderer to reuse the three vertices of the shared face. Can the geometry always be partitioned to permit such an order?",
+      "statement": "Does every full-dimensional convex polytope in real three-space have a face-to-face tetrahedralization using only its vertices for which the dual graph has a Hamiltonian path?",
+      "title": "Hamiltonian paths through tetrahedralizations of convex polyhedra"
+    },
+    "zh": {
+      "contribution": "命题同时要求仅用原顶点作面面相接的剖分，并将所有单元排成依次相邻的序列。构造方式不受限制。",
+      "credit": "The Open Problems Project 将问题归于 Esther M. Arkin、Martin Held、Joseph S. B. Mitchell 和 Steven S. Skiena。Joseph O’Rourke 于 2001 年记录本题。",
+      "motivation": "按相邻顺序遍历四面体时，渲染器可复用公共面上的三个顶点。能否总是选取合适的剖分，让这样的遍历一次完成？",
+      "statement": "三维实空间中的任意满维凸多面体，能否仅用自身顶点作面面相接的四面体剖分，使其对偶图存在哈密顿路径？",
+      "title": "凸多面体的四面体剖分能否具有哈密顿遍历顺序"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-144710-BFED-HamiltonianTetrahedralizationsOfConvexPolyhedra",
+  "review_scope": {
+    "boundary_cases": "A tetrahedron itself gives a one-vertex dual graph and a path of length zero. Coplanar quadruples among the vertices of larger polytopes are allowed but cannot be tetrahedra. Lower dimensional polytopes are excluded by the three-dimensional tetrahedralization convention. No cycle condition is imposed.",
+    "correspondence": {
+      "conclusion": "The mesh covers the polytope and has an enumeration visiting every cell exactly once through shared triangular facets.",
+      "correspondence": "Every cell lies in the convex hull of the original vertices, so coverage gives equality. A face-to-face pair of distinct tetrahedra shares a triangular facet exactly when it has three common vertices. An injective enumeration of all cells with that test on consecutive indices is a Hamiltonian path. Conversely a path gives the finite initial segment of such a function, which can be extended arbitrarily afterward.",
+      "definitions": "For a finite set, excluding each point from the convex hull of the others says exactly that all points are vertices. Four affinely independent vertices span a tetrahedron. Equality of the intersection of two hulls and the hull of their common vertices enforces the shared-face condition, including disjoint cells.",
+      "hypotheses": "The standard tetrahedralization convention fixes the vertices of the polytope. The later TOPP entry and Escalona, Fabila-Monroy and Urrutia distinguish adding Steiner points as a separate relaxation. Only the selected cells must be nondegenerate. The vertex set need not be in general position.",
+      "reviewer": "site-review-cc0RkffSKRxDPtSX0aYR5Qi7TY23DHToVTGnehBpH8g",
+      "scope": "The two planar assertions in the archived entry are separate points below. The observation on graphics is motivation with no performance model or quantitative guarantee. The shelling question added after 2004 is outside this edition.",
+      "source_statement": "The archived question asks whether each convex three-polytope has some tetrahedralization whose facet adjacency graph admits a spanning path."
+    },
+    "dependencies": "Mathlib real affine independence, convex hulls and finite cardinalities. Dual adjacency and a finite Hamiltonian ordering are encoded directly. No positive result on a restricted family of polyhedra is assumed.",
+    "domains": "A polytope is represented by its finite set of extreme vertices in real coordinate three-space. The set must contain an affinely independent quadruple. The proposed mesh is a set of four-element subsets of the original vertex set.",
+    "nonvacuity": "The origin and the three coordinate unit vectors give the simplest input. A triangular bipyramid gives two tetrahedra with a shared triangular face and hence a nontrivial example of the required ordering.",
+    "preparer": "site-publication-78c915aee29eaad6a3e40e7bd09c593ece4dc0d7",
+    "reviewer": "site-review-cc0RkffSKRxDPtSX0aYR5Qi7TY23DHToVTGnehBpH8g",
+    "source_sha256": "30c66ad4939b2ec1108df4b4ec1c749fdba8f7a233e70ae962218b798fc4547f",
+    "target_digest": "8571b8381363074cc4a109e7f12b3ff1ea06e8b896086d8da0907b17bc3a425a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Esther M. Arkin",
+      "Martin Held",
+      "Joseph S. B. Mitchell",
+      "Steven S. Skiena"
+    ],
+    "locator": "Problem 29, Statement, edition of 7 October 2004",
+    "path": "README.md",
+    "prior_credit": "The Open Problems Project credits Esther M. Arkin, Martin Held, Joseph S. B. Mitchell and Steven S. Skiena. Joseph O’Rourke recorded the question in 2001.",
+    "revision": "78c915aee29eaad6a3e40e7bd09c593ece4dc0d7",
+    "sha256": "30c66ad4939b2ec1108df4b4ec1c749fdba8f7a233e70ae962218b798fc4547f"
+  },
+  "source_digest": "30c66ad4939b2ec1108df4b4ec1c749fdba8f7a233e70ae962218b798fc4547f",
+  "sources": {
+    "README.md": {
+      "sha256": "30c66ad4939b2ec1108df4b4ec1c749fdba8f7a233e70ae962218b798fc4547f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Analysis.Convex.Hull\nimport Mathlib.LinearAlgebra.AffineSpace.Independent\nimport Mathlib.Data.Set.Card\n\nabbrev ToppVertex := Fin 3 → ℝ\n\ndef toppTet (V S : Set ToppVertex) : Prop :=\n  S ⊆ V ∧ S.ncard = 4 ∧ AffineIndependent ℝ (fun p : S => (p : ToppVertex))\n\ndef toppPolytopeVertices (V : Set ToppVertex) : Prop :=\n  V.Finite ∧ (∀ p ∈ V, p ∉ convexHull ℝ (V \\ {p})) ∧\n    ∃ S, toppTet V S\n\ndef toppPartition (V : Set ToppVertex) (T : Set (Set ToppVertex)) : Prop :=\n  (∀ S ∈ T, toppTet V S) ∧\n  (∀ p ∈ V, ∃ S ∈ T, p ∈ S) ∧\n  (∀ p ∈ convexHull ℝ V, ∃ S ∈ T, p ∈ convexHull ℝ S) ∧\n  (∀ S ∈ T, ∀ U ∈ T, convexHull ℝ S ∩ convexHull ℝ U = convexHull ℝ (S ∩ U))\n\ndef toppDualPath (T : Set (Set ToppVertex)) : Prop :=\n  ∃ (m : ℕ) (f : ℕ → Set ToppVertex),\n    0 < m ∧ (∀ S, S ∈ T ↔ ∃ i < m, f i = S) ∧\n    (∀ i j : ℕ, i < j → j < m → f i ≠ f j) ∧\n    (∀ i : ℕ, i + 1 < m → (f i ∩ f (i + 1)).ncard = 3)\n\ndef wishpool_target_prop : Prop :=\n  ∀ V : Set ToppVertex, toppPolytopeVertices V →\n    ∃ T, toppPartition V T ∧ toppDualPath T\n",
+    "state": "preparing",
+    "target_digest": "8571b8381363074cc4a109e7f12b3ff1ea06e8b896086d8da0907b17bc3a425a"
+  },
+  "target_id": "proposition"
+}
