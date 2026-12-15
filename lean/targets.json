@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8571b8381363074cc4a109e7f12b3ff1ea06e8b896086d8da0907b17bc3a425a",
-      "source": {
-        "revision": "78c915aee29eaad6a3e40e7bd09c593ece4dc0d7",
-        "path": "README.md",
-        "sha256": "30c66ad4939b2ec1108df4b4ec1c749fdba8f7a233e70ae962218b798fc4547f",
-        "authors": [
-          "Esther M. Arkin",
-          "Martin Held",
-          "Joseph S. B. Mitchell",
-          "Steven S. Skiena"
-        ],
-        "locator": "Problem 29, Statement, edition of 7 October 2004",
-        "prior_credit": "The Open Problems Project credits Esther M. Arkin, Martin Held, Joseph S. B. Mitchell and Steven S. Skiena. Joseph O’Rourke recorded the question in 2001."
-      },
       "reading": {
         "en": {
           "statement": "Does every full-dimensional convex polytope in real three-space have a face-to-face tetrahedralization using only its vertices for which the dual graph has a Hamiltonian path?",
@@ -38,7 +23,46 @@
           "title": "凸多面体的四面体剖分能否具有哈密顿遍历顺序",
           "value": "命题同时要求仅用原顶点作面面相接的剖分，并将所有单元排成依次相邻的序列。构造方式不受限制。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A tetrahedron itself gives a one-vertex dual graph and a path of length zero. Coplanar quadruples among the vertices of larger polytopes are allowed but cannot be tetrahedra. Lower dimensional polytopes are excluded by the three-dimensional tetrahedralization convention. No cycle condition is imposed.",
+        "correspondence": {
+          "conclusion": "The mesh covers the polytope and has an enumeration visiting every cell exactly once through shared triangular facets.",
+          "correspondence": "Every cell lies in the convex hull of the original vertices, so coverage gives equality. A face-to-face pair of distinct tetrahedra shares a triangular facet exactly when it has three common vertices. An injective enumeration of all cells with that test on consecutive indices is a Hamiltonian path. Conversely a path gives the finite initial segment of such a function, which can be extended arbitrarily afterward.",
+          "definitions": "For a finite set, excluding each point from the convex hull of the others says exactly that all points are vertices. Four affinely independent vertices span a tetrahedron. Equality of the intersection of two hulls and the hull of their common vertices enforces the shared-face condition, including disjoint cells.",
+          "hypotheses": "The standard tetrahedralization convention fixes the vertices of the polytope. The later TOPP entry and Escalona, Fabila-Monroy and Urrutia distinguish adding Steiner points as a separate relaxation. Only the selected cells must be nondegenerate. The vertex set need not be in general position.",
+          "reviewer": "site-review-cc0RkffSKRxDPtSX0aYR5Qi7TY23DHToVTGnehBpH8g",
+          "scope": "The two planar assertions in the archived entry are separate points below. The observation on graphics is motivation with no performance model or quantitative guarantee. The shelling question added after 2004 is outside this edition.",
+          "source_statement": "The archived question asks whether each convex three-polytope has some tetrahedralization whose facet adjacency graph admits a spanning path."
+        },
+        "dependencies": "Mathlib real affine independence, convex hulls and finite cardinalities. Dual adjacency and a finite Hamiltonian ordering are encoded directly. No positive result on a restricted family of polyhedra is assumed.",
+        "domains": "A polytope is represented by its finite set of extreme vertices in real coordinate three-space. The set must contain an affinely independent quadruple. The proposed mesh is a set of four-element subsets of the original vertex set.",
+        "evidence": {
+          "audit_sha256": "296e72f441e449fca429af817ed788b80c4966be7435c3be348ea2aa7ab94d34",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2cadb8f83332c01fce3f592ed3493dd15e7db8ce1f19465bfacaf5a36a4e60ad"
+        },
+        "nonvacuity": "The origin and the three coordinate unit vectors give the simplest input. A triangular bipyramid gives two tetrahedra with a shared triangular face and hence a nontrivial example of the required ordering.",
+        "preparer": "site-publication-78c915aee29eaad6a3e40e7bd09c593ece4dc0d7",
+        "reviewer": "site-review-cc0RkffSKRxDPtSX0aYR5Qi7TY23DHToVTGnehBpH8g",
+        "source_sha256": "30c66ad4939b2ec1108df4b4ec1c749fdba8f7a233e70ae962218b798fc4547f",
+        "target_digest": "8571b8381363074cc4a109e7f12b3ff1ea06e8b896086d8da0907b17bc3a425a"
+      },
+      "source": {
+        "authors": [
+          "Esther M. Arkin",
+          "Martin Held",
+          "Joseph S. B. Mitchell",
+          "Steven S. Skiena"
+        ],
+        "locator": "Problem 29, Statement, edition of 7 October 2004",
+        "path": "README.md",
+        "prior_credit": "The Open Problems Project credits Esther M. Arkin, Martin Held, Joseph S. B. Mitchell and Steven S. Skiena. Joseph O’Rourke recorded the question in 2001.",
+        "revision": "78c915aee29eaad6a3e40e7bd09c593ece4dc0d7",
+        "sha256": "30c66ad4939b2ec1108df4b4ec1c749fdba8f7a233e70ae962218b798fc4547f"
+      },
+      "state": "ready",
+      "target_digest": "8571b8381363074cc4a109e7f12b3ff1ea06e8b896086d8da0907b17bc3a425a"
     }
   }
 }
