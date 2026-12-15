@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-144710-BFED-HamiltonianTetrahedralizationsOfConvexPolyhedra",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8571b8381363074cc4a109e7f12b3ff1ea06e8b896086d8da0907b17bc3a425a",
+      "source": {
+        "revision": "78c915aee29eaad6a3e40e7bd09c593ece4dc0d7",
+        "path": "README.md",
+        "sha256": "30c66ad4939b2ec1108df4b4ec1c749fdba8f7a233e70ae962218b798fc4547f",
+        "authors": [
+          "Esther M. Arkin",
+          "Martin Held",
+          "Joseph S. B. Mitchell",
+          "Steven S. Skiena"
+        ],
+        "locator": "Problem 29, Statement, edition of 7 October 2004",
+        "prior_credit": "The Open Problems Project credits Esther M. Arkin, Martin Held, Joseph S. B. Mitchell and Steven S. Skiena. Joseph O’Rourke recorded the question in 2001."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every full-dimensional convex polytope in real three-space have a face-to-face tetrahedralization using only its vertices for which the dual graph has a Hamiltonian path?",
+          "title": "Hamiltonian paths through tetrahedralizations of convex polyhedra",
+          "value": "The formulation couples a face-to-face partition using only the original vertices with an ordering of all its cells. It tests the existence of a suitable partition without prescribing how to build it."
+        },
+        "zh": {
+          "statement": "三维实空间中的任意满维凸多面体，能否仅用自身顶点作面面相接的四面体剖分，使其对偶图存在哈密顿路径？",
+          "title": "凸多面体的四面体剖分能否具有哈密顿遍历顺序",
+          "value": "命题同时要求仅用原顶点作面面相接的剖分，并将所有单元排成依次相邻的序列。构造方式不受限制。"
+        }
+      }
+    }
+  }
 }
